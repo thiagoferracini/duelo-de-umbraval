@@ -5,9 +5,17 @@
 <title>Duelo de Umbraval</title>
 <meta name="description" content="Arena 1 contra 1 em 3D para jogar no celular, sozinho ou on-line com outra pessoa.">
 <meta name="theme-color" content="#0a100f">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Duelo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@600;800&display=swap">
 <style>
+html{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 :root{--ink:#f6eedb;--dim:#b9b39f;--pan:#16211f;--pan2:#243431;--gold:#f0b83c;--red:#e0503a;--blue:#3f9be8;--line:#4d6660}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -33,32 +41,32 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .bar{height:15px;background:#07100ecc;border-radius:4px;overflow:hidden;position:relative;border:1px solid #0009}
 .bar i{position:absolute;inset:0;transform-origin:left;background:#58b83e;transition:transform .12s}
 .bar b{position:absolute;inset:0;font-size:13px;line-height:13px;text-align:center;text-shadow:0 1px 2px #000}
-#stat{position:absolute;left:10px;top:max(10px,env(safe-area-inset-top));width:46%;display:flex;gap:7px}
+#stat{position:absolute;left:10px;top:calc(10px + var(--st));width:46%;display:flex;gap:7px}
 #lv{flex:none;width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--gold) var(--x,0%),#07100e 0);display:grid;place-items:center}
 #lv b{width:35px;height:35px;border-radius:50%;background:var(--pan);display:grid;place-items:center;font:800 23px/1 "Grenze Gotisch",serif}
 #stat>div:last-child{flex:1;display:grid;gap:4px;align-content:center}#mpb i{background:var(--blue)}#mpb{height:14px}
-#score{position:absolute;left:10px;top:66px;display:flex;gap:10px;align-items:baseline;font-weight:800;text-shadow:0 1px 3px #000,0 0 6px #000}
+#score{position:absolute;left:10px;top:calc(66px + var(--st));display:flex;gap:10px;align-items:baseline;font-weight:800;text-shadow:0 1px 3px #000,0 0 6px #000}
 #score .a{color:#7fc4ff}#score .b{color:#ff8d78}#score span{font-size:22px}
-#map{position:absolute;right:10px;top:max(10px,env(safe-area-inset-top));width:84px;height:149px;border-radius:8px;border:3px solid #57706a;background:#0b1512cc}
-#tgt{position:absolute;left:10px;top:100px;width:46%;font-weight:800;font-size:15px;text-shadow:0 1px 3px #000}#tgt .bar{height:9px}#tgt .bar i{background:var(--red)}
-#msgs{position:absolute;left:12px;right:12px;top:172px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+#map{position:absolute;right:10px;top:calc(10px + var(--st));width:84px;height:149px;border-radius:8px;border:3px solid #57706a;background:#0b1512cc}
+#tgt{position:absolute;left:10px;top:calc(100px + var(--st));width:46%;font-weight:800;font-size:15px;text-shadow:0 1px 3px #000}#tgt .bar{height:9px}#tgt .bar i{background:var(--red)}
+#msgs{position:absolute;left:12px;right:12px;top:calc(172px + var(--st));display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
 #msgs p{margin:0;padding:4px 12px;border-radius:5px;background:#0c1513d9;font-weight:700;animation:in .2s}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 #ban{position:absolute;left:0;right:0;top:33%;text-align:center;font:800 42px/1 "Grenze Gotisch",serif;text-shadow:0 3px 0 #000a,0 0 24px #000;opacity:0;transition:opacity .4s;padding:0 16px}
 #ban small{display:block;font:700 17px "Alegreya Sans",sans-serif;margin-top:6px}
 .dn{position:absolute;left:0;top:0;font-weight:800;font-size:19px;text-shadow:0 2px 3px #000,0 0 2px #000;white-space:nowrap}
-#joy{position:absolute;width:112px;height:112px;margin:-56px;margin-bottom:0;border-radius:50%;border:3px solid #f4ead255;background:#07100e44;left:76px;bottom:34px}
+#joy{position:absolute;width:112px;height:112px;margin:-56px;margin-bottom:0;border-radius:50%;border:3px solid #f4ead255;background:#07100e44;left:76px;bottom:calc(34px + var(--sb))}
 #joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#f4ead2aa}
 #act button,.sq{position:absolute;pointer-events:auto;display:grid;place-items:center;background:#16211fe0;border:3px solid #57706a;touch-action:none;width:58px;height:58px;overflow:hidden}
 #act button{border-radius:50%}#act button.hot{border-color:var(--gold)}#act svg{width:58%;height:58%}
 #act .cd{position:absolute;inset:0;background:#000b;transform-origin:bottom;transform:scaleY(0)}
 #act .n{position:absolute;font-size:19px;font-weight:800;text-shadow:0 0 4px #000,0 0 4px #000}
 #act .off svg{opacity:.35}#act .mana{background:#1b3a66}
-#bA{width:84px!important;height:84px!important;right:12px;bottom:30px;background:#8c2a1ee0!important;border-color:var(--gold)!important}
-#s0{right:106px;bottom:22px}#s1{right:96px;bottom:90px}#s2{right:36px;bottom:124px}#s3{right:4px;bottom:192px;width:64px!important;height:64px!important}
+#bA{width:84px!important;height:84px!important;right:12px;bottom:calc(30px + var(--sb));background:#8c2a1ee0!important;border-color:var(--gold)!important}
+#s0{right:106px;bottom:calc(22px + var(--sb))}#s1{right:96px;bottom:calc(90px + var(--sb))}#s2{right:36px;bottom:calc(124px + var(--sb))}#s3{right:4px;bottom:calc(192px + var(--sb));width:64px!important;height:64px!important}
 .sq{border-radius:12px;left:12px;font-weight:800;font-size:14px;line-height:1}.sq svg{width:26px;height:26px}
-#bS{bottom:172px;width:74px;height:58px}#bS.hot{border-color:var(--gold);background:#5a4210e6}#bB{bottom:172px;left:94px;width:64px}
-#rc{position:absolute;left:20%;right:20%;bottom:250px;text-align:center;font-weight:800;text-shadow:0 1px 3px #000}#rc .bar i{background:#7fd8ff}
+#bS{bottom:calc(172px + var(--sb));width:74px;height:58px}#bS.hot{border-color:var(--gold);background:#5a4210e6}#bB{bottom:calc(172px + var(--sb));left:94px;width:64px}
+#rc{position:absolute;left:20%;right:20%;bottom:calc(250px + var(--sb));text-align:center;font-weight:800;text-shadow:0 1px 3px #000}#rc .bar i{background:#7fd8ff}
 </style>
 <div class="fx" id="hurt"></div><div class="fx" id="gray"><div>De volta em<b></b></div></div>
 <div id="hud" hidden>
@@ -74,7 +82,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div id="act"><button id="bA" aria-label="Atacar"></button><button id="s0"></button><button id="s1"></button><button id="s2"></button><button id="s3"></button></div>
 </div>
 <style>
-#title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:max(26px,4dvh) 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(#0a1512ee,#0a151200 30%,#0a151200 46%,#0a1512f5 66%);pointer-events:none}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(max(20px,3dvh) + var(--st)) 16px calc(16px + var(--sb));background:linear-gradient(#0a1512ee,#0a151200 30%,#0a151200 46%,#0a1512f5 66%);pointer-events:none}
 #title button{pointer-events:auto}
 #title h1{font-size:clamp(46px,14.500vw,66px);line-height:.85;text-align:center;text-shadow:0 4px 0 #0009,0 0 34px #2f9be0}
 @media(min-width:600px){#title h1{font-size:62px}}
@@ -93,7 +101,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #sheet{position:absolute;inset:auto 0 0;height:72%;background:var(--pan);border-top:4px solid #57706a;border-radius:16px 16px 0 0;display:flex;flex-direction:column}
 #tabs{display:flex;gap:4px;padding:8px 10px 0}#tabs button{flex:1;background:none;padding:11px 2px;font-weight:800;border-bottom:4px solid transparent;color:var(--dim)}
 #tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}#tabs #sx{flex:0 0 46px;font-size:24px;line-height:1;color:var(--ink)}
-#body{flex:1;overflow-y:auto;padding:12px 14px 30px;touch-action:pan-y;overscroll-behavior:contain}#body p{margin:0 0 10px}#body h2{font-size:26px;margin:14px 0 8px}
+#body{flex:1;overflow-y:auto;padding:12px 14px calc(30px + var(--sb));touch-action:pan-y;overscroll-behavior:contain}#body p{margin:0 0 10px}#body h2{font-size:26px;margin:14px 0 8px}
 .row{display:flex;gap:10px;align-items:center;background:var(--pan2);border-radius:8px;padding:8px 10px;margin-bottom:7px}.row>div{flex:1;line-height:1.2}.row small{color:var(--dim);font-size:15px;display:block}.row svg{width:30px;height:30px;flex:none}
 .bt{background:var(--gold);color:#22160a;font-weight:800;border-radius:7px;min-height:44px;min-width:60px;padding:6px 10px}.bt.g{background:#3f5852;color:var(--ink)}.bt:disabled{opacity:.35}
 #end{position:absolute;inset:0;background:#0a1512d9;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:22px;text-align:center}#end h1{font-size:76px}#end.win h1{color:var(--gold)}#end.lose h1{color:#ff8d78}
@@ -686,6 +694,34 @@ function boot(){
   window.DUELO={SIM,net,lobby,V,get S(){return S0},get mode(){return mode},begin,inpt:()=>inpt,set sel(v){sel=v},set me(v){me=v},setupHud,sheet,closeSheet,ren:()=>ren,tick,draw,cam:()=>camera,set diff(v){diff=v}}}
 boot();
 
+}
+</script>
+<style>
+@media (display-mode:standalone),(display-mode:fullscreen){#g{position:fixed;inset:0;height:auto}}
+#inst{margin:10px auto 0;min-height:44px;padding:6px 12px;border-radius:8px;background:#243431ee;font-weight:800;font-size:15px;display:flex;align-items:center;gap:7px}#inst svg{width:20px;height:20px}
+#how{position:absolute;inset:0;background:#0a1512fa;display:grid;align-content:center;gap:14px;padding:24px;z-index:5}#how h2{font-size:38px;text-align:center}#how ol{margin:0;padding:0;list-style:none;display:grid;gap:9px;counter-reset:n}#how li{counter-increment:n;background:var(--pan2);border-radius:9px;padding:13px 13px 13px 52px;position:relative;line-height:1.3}#how li::before{content:counter(n);position:absolute;left:14px;top:9px;font:800 28px/1.1 "Grenze Gotisch",serif;color:var(--gold)}#how p{margin:0;color:var(--dim);text-align:center}#how svg{width:20px;height:20px;vertical-align:-4px}
+#rot{position:fixed;inset:0;background:#0a1512;display:none;place-items:center;text-align:center;padding:24px;font-size:22px;font-weight:700;z-index:9}@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){#rot{display:grid}}
+</style>
+<div id="rot">Gire o celular para a posição em pé</div>
+<script>
+{
+const q=i=>document.getElementById(i),app=matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+// convite para instalar, só fora do app e só em celular
+const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',down='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+let ask=null;
+if(!app&&(ios||matchMedia('(pointer:coarse)').matches)){const b=document.createElement('button');b.id='inst';b.innerHTML=down+'Instalar';q('title').firstElementChild.append(b);
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>b.remove());
+  b.onclick=async()=>{if(ask){ask.prompt();const r=await ask.userChoice;ask=null;if(r.outcome==='accepted')b.remove();return}
+    const h=document.createElement('div');h.id='how';h.innerHTML='<h2>Instalar o Duelo</h2><ol>'+(ios?['Abra esta página no <b>Safari</b>.','Toque em '+share+' <b>Compartilhar</b>. Se não aparecer, toque antes nos três pontos.','Role e toque em <b>Adicionar à Tela de Início</b>.','Confirme em <b>Adicionar</b> e abra pelo ícone novo.']:['Abra esta página no <b>Chrome</b>.','Toque nos <b>três pontos</b>, no canto da tela.','Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.','Confirme e abra pelo ícone novo.']).map(t=>'<li>'+t+'</li>').join('')+'</ol><p>Pelo ícone, o jogo abre em tela cheia.</p><button class="big">Entendi</button>';h.querySelector('.big').onclick=()=>h.remove();q('g').append(h)}}
+// tela acesa durante a partida
+let lock=null;const playing=()=>!q('hud').hidden;async function awake(){try{if(playing()&&document.visibilityState==='visible'){if(!lock||lock.released)lock=await navigator.wakeLock?.request('screen')}else if(lock){await lock.release();lock=null}}catch(_){}}
+document.addEventListener('visibilitychange',awake);addEventListener('pointerup',awake);
+// o botão ou gesto de voltar não derruba a partida
+let held=false;new MutationObserver(()=>{awake();if(playing()&&!held){held=true;history.pushState({p:1},'')}}).observe(q('hud'),{attributes:true,attributeFilter:['hidden']});
+addEventListener('popstate',()=>{if(!playing()){held=false;return}history.pushState({p:1},'');const p=document.createElement('p');p.textContent='Para sair: bolsa, Ajuda, Sair da partida';q('msgs').append(p);setTimeout(()=>p.remove(),3000)});
+// sem zoom por gesto no iPhone
+for(const n of['gesturestart','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 }
 </script>
 </body>

@@ -1,0 +1,7 @@
+// Página: busca sempre a versão nova e usa a guardada só sem internet. Bibliotecas e fontes: guardadas na primeira vez.
+const C='duelo-5c71200d8b',LIB='duelo-lib-1',THREE='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(['./','manifest.webmanifest','icon-192.png','icon-180.png']);const l=await caches.open(LIB);try{if(!await l.match(THREE))await l.put(THREE,await fetch(THREE,{mode:'no-cors'}))}catch(_){}self.skipWaiting()})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('duelo-')&&k!==C&&k!==LIB)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
+  if(u.origin===location.origin){e.respondWith((async()=>{const c=await caches.open(C),k=r.mode==='navigate'?'./':r;try{const n=await Promise.race([fetch(r),new Promise((_,f)=>setTimeout(f,6000))]);if(n.ok)c.put(k,n.clone());return n}catch(_){return await c.match(k)||fetch(r)}})());return}
+  if(['cdnjs.cloudflare.com','fonts.googleapis.com','fonts.gstatic.com'].includes(u.hostname))e.respondWith((async()=>{const c=await caches.open(LIB),m=await c.match(r.url);if(m)return m;const n=await fetch(r);if(n.ok||n.type==='opaque')c.put(r.url,n.clone());return n})())});
