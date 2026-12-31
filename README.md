@@ -10,4 +10,4 @@ Arena 1 contra 1 em 3D para jogar no celular, com a tela em pé. Uma estrela cai
 
 O jogo inteiro fica em `index.html`. No modo on-line, o aparelho de quem cria a sala roda a partida e o Supabase Realtime só repassa as mensagens entre os dois; nada é gravado.
 
-A versão anterior, na floresta, está guardada na marca `floresta`.
+A versão anterior, na floresta, está no histórico, no commit `aa01511`.
