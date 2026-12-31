@@ -1,5 +1,5 @@
 // Página: busca sempre a versão nova e usa a guardada só sem internet. Bibliotecas e fontes: guardadas na primeira vez.
-const C='duelo-a0b25fe525',LIB='duelo-lib-1',THREE='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+const C='duelo-fd5cbb6d92',LIB='duelo-lib-1',THREE='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(['./','manifest.webmanifest','icon-192.png','icon-180.png']);const l=await caches.open(LIB);try{if(!await l.match(THREE))await l.put(THREE,await fetch(THREE,{mode:'no-cors'}))}catch(_){}self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('duelo-')&&k!==C&&k!==LIB)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
