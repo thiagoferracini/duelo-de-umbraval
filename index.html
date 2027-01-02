@@ -492,8 +492,8 @@ function step(S,I,dt){if(S.over!==null)return;S.t+=dt;if((S.nw-=dt)<=0){S.nw=25;
   if(S.t>1080)for(const u of S.u)if(isS(u)&&u.hp>0&&vuln(S,u)){u.hp-=dt*4;if(u.hp<=0)kill(S,null,u)}
   S.camp.forEach((c,i)=>{if(!c.live&&(c.t-=dt)<=0){const q=CAMPS[i],g=1+S.t/60*.07,L=q.k==='gob'?[[0,0,1],[-1.6,1.2,0],[1.6,1.2,0]]:[[-1.2,0,0],[1.2,0,0],[0,1.6,0]];for(const[x,z,b]of L){add(S,'mob',2,q.x+x,q.z+z,{c:i,m:b?'gruk':q.k,big:b,ox:q.x+x,oz:q.z+z,hp:(b?760:q.k==='gob'?330:300)*g,mh:(b?760:q.k==='gob'?330:300)*g,d:(b?42:21)*g,arm:b?4:1,sp:4,rg:b?1.6:1.1,r:b?.75:.5,ap:b?1.4:1.05});c.live++}}});
   if(!S.bs.live&&(S.bs.t-=dt)<=0){const[x,z]=BOSS[S.bs.n++%2],g=1+S.t/60*.06;add(S,'mob',2,x,z,{c:-1,m:'boss',big:1,ox:x,oz:z,hp:3300*g,mh:3300*g,d:96*g,arm:8,sk:4,sp:3.8,rg:2.4,r:1.15,ap:1.7});S.bs.live=1;S.ev.push(['B',1,x,z])}
-  if(S.rap&&!S.ms&&S.t>=RAP.ms){S.ms=1;S.ev.push(['m'])}
-  const rk=S.t<RT0?0:1+Math.floor((S.t-RT0)/RCAD);if(rk>S.rk){S.rk=rk;const k=1+(rk-1)%3;S.rn.forEach(r=>r.on=k);S.ev.push(['r',k])}
+  if(S.rap&&!S.ms&&S.t>=RAP.ms){S.ms=1;S.ev.push(['ms'])}
+  const rk=S.t<RT0?0:1+Math.floor((S.t-RT0)/RCAD);if(rk>S.rk){S.rk=rk;const k=1+(rk-1)%3;S.rn.forEach(r=>r.on=k);S.ev.push(['ru',k])}
   S.rn.forEach((r,i)=>{if(r.on)for(const h of S.H)if(r.on&&h.hp>0&&hy(h.x-RUNE[i][0],h.z-RUNE[i][1])<1.3){const k=r.on;r.on=0;if(k===1)h.pw=Math.max(h.pw||0,S.t+20);if(k===2)h.vr=S.t+20;if(k===3){h.hp=Math.min(h.mh,h.hp+h.mh*.35);h.mp=Math.min(h.mm,h.mp+h.mm*.4)}S.ev.push(['u',h.id,k])}});
   fonte(S,dt);if(S.over!==null)return;S.tk=(S.tk||0)+1;const L=[...S.u];if(S.tk&1)L.reverse();for(const u of L){if(u.hp<=0&&u.t!=='heroi')continue;u.cd-=dt;u.st=Math.max(0,u.st-dt);u.sl=Math.max(0,u.sl-dt);if(u.t==='heroi')hero(S,u,I[u.s],dt);else if(u.t==='tropa')creep(S,u,dt);else if(isS(u))tower(S,u,dt);else mob(S,u,dt)}
   for(const a of L){if(a.hp<=0||isS(a))continue;for(let j=0;j<S.u.length;j++){const b=S.u[j];if(a===b||b.hp<=0||a.dash)continue;const x=a.x-b.x,z=a.z-b.z,l=hy(x,z),r=a.r+b.r;if(l<r&&l>0){const k=isS(b)?1:a.t==='heroi'?.12:.35;const p=(r-l)*k;move(a,(x-z*.35)/l*p,(z+x*.35)/l*p)}}}
@@ -569,7 +569,7 @@ return{RUN,RAP,FEI,veloz,FR,PLAN,planSeq,cost,falta,fits,canBuy,BOM,nextItem,can
    O Supabase Realtime apenas repassa as mensagens: nada é gravado no banco. */
 const NET=window.DUELO_NET||{url:'https://qjuxeikuwwyrmadodanl.supabase.co',key:'sb_publishable_KcySfUKdj4DETzSWpr2Cuw_Idm1WTnX'};
 const net={role:null,code:'',ws:null,ok:false,seen:0,out:[],ev:[],snaps:[],ack:0,ping:0,seq:0,st:0,peer:null,ready:{}};
-const PV=12,VMSG='Vocês estão em versões diferentes. Fechem e abram o jogo de novo.';
+const PV=13,VMSG='Vocês estão em versões diferentes. Fechem e abram o jogo de novo.';
 const myId=Math.random().toString(36).slice(2,10),ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function netOpen(code,role){netClose();net.role=role;net.code=code;net.dead=false;net.peer=null;net.ready={};net.try=0;netDial()}
 function netDial(){if(net.dead)return;const topic='realtime:duelo-'+net.code;let ref=1;const ws=net.ws=new WebSocket(NET.url.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(NET.key)+'&vsn=1.0.0');const raw=(event,payload,t=topic)=>{if(ws.readyState===1)ws.send(JSON.stringify({topic:t,event,payload,ref:String(++ref),join_ref:'1'}))};
@@ -852,8 +852,8 @@ function events(){for(const e of S0.ev.splice(0)){const[k,a,b,c,d,f,g]=e,h=V();
   if(k==='k'&&vis(a,b)){som(a,b,()=>d==='neve'?caco(4,.1):d==='mare'?escuro(.3,.4):R_(.1,2600,1400,.4,0,1,'highpass',.001),.8,.4,'k'+d);burst(a+(R()-.5)*c,.3,b+(R()-.5)*c,d==='neve'?'#dcc8ff':d==='mare'?'#ff6a8a':'#ffe9a8',6,2)}
   if(k==='h'){burst(a,1,b,'#ffe0a0',18,5);ring(a,b,2,'#ffe0a0',.3);if(vis(a,b)){sfx.crit();shakeIt(.2)}}
   if(k==='p'&&vis(b,c))burst(b,1.2,c,a==='t'?'#ffd0a0':'#fff0c0',4,2);
-  if(k==='m'){msT=S0.t;sfx.roar();shakeIt(.4);banner('Morte súbita','O próximo abate vence. As torres recebem o dobro de dano.')}
-  if(k==='r'){const q=SIM.RUN[a];if(!(Math.abs(S0.t-msT)<1))msg(q.n+' no rio','#'+q.c.slice(1));tone(520,.3,'sine',.1,780)}
+  if(k==='ms'){msT=S0.t;sfx.roar();shakeIt(.4);banner('Morte súbita','O próximo abate vence. As torres recebem o dobro de dano.')}
+  if(k==='ru'){const q=SIM.RUN[a];if(!(Math.abs(S0.t-msT)<1))msg(q.n+' no rio','#'+q.c.slice(1));tone(520,.3,'sine',.1,780)}
   if(k==='u'){const u=uid(a),q=SIM.RUN[b];if(u&&q){ring(u.x,u.z,2.4,q.c,.6);burst(u.x,1,u.z,q.c,22,5);if(a===h.id){sfx.item();buzz(20);msg(q.n+': '+q.d,q.c)}else if(vis(u.x,u.z))msg('O inimigo pegou a '+q.n.toLowerCase(),'#ff9a86')}}
   if(k==='m'){const t=uid(a);if(b===h.id){som(null,0,()=>{brilho([880],.2,0,0,.16);brilho([880],.2,.18,0,.16)},1,.2);msg('A torre mira em você: saia do alcance!','#ff9a86')}else if(t&&vis(t.x,t.z))msg('Sua torre está defendendo você','#8fd0ff')}
   if(k==='B'){if(a===1){sfx.roar();banner('O escorpião despertou','Veja o ponto roxo no mapa. Vale ouro e mais dano')}else{const me1=b===h.id;sfx.boom();shakeIt(.4);banner(me1?'Você derrotou o escorpião':'O inimigo derrotou o escorpião',me1?'+25% de dano por 60 segundos':'Ele está mais forte por 60 segundos')}}
